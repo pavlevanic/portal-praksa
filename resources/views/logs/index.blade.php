@@ -1,0 +1,76 @@
+@extends('layouts.app')
+
+@section('title', 'Dnevnik prakse')
+
+@section('content')
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">Dnevnik prakse</h1>
+    <a href="{{ route('pdf.log') }}" class="btn btn-outline-secondary">Izvezi PDF</a>
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-header">Novi unos</div>
+    <div class="card-body">
+        @if(!$team)
+            <p class="text-muted mb-2">Za unos u dnevnik potrebno je da budete član tima.</p>
+            <a href="{{ route('teams.show') }}" class="btn btn-sm btn-primary">Formiraj tim</a>
+        @else
+            <form method="POST" action="{{ route('logs.store') }}" class="row g-3">
+                @csrf
+                <div class="col-md-3">
+                    <label for="log_date" class="form-label">Datum</label>
+                    <input type="date" id="log_date" name="log_date" value="{{ old('log_date', now()->toDateString()) }}" class="form-control @error('log_date') is-invalid @enderror" required>
+                    @error('log_date')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                </div>
+                <div class="col-md-3">
+                    <label for="hours" class="form-label">Broj sati</label>
+                    <input type="number" step="0.5" min="0.5" max="12" id="hours" name="hours" value="{{ old('hours') }}" class="form-control @error('hours') is-invalid @enderror" required>
+                    @error('hours')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                </div>
+                <div class="col-12">
+                    <label for="summary" class="form-label">Opis aktivnosti</label>
+                    <textarea id="summary" name="summary" rows="3" class="form-control @error('summary') is-invalid @enderror" required>{{ old('summary') }}</textarea>
+                    @error('summary')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                </div>
+                <div class="col-12">
+                    <label for="learned" class="form-label">Šta je naučeno</label>
+                    <textarea id="learned" name="learned" rows="3" class="form-control @error('learned') is-invalid @enderror" required>{{ old('learned') }}</textarea>
+                    @error('learned')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                </div>
+                <div class="col-12">
+                    <button class="btn btn-primary">Sačuvaj unos</button>
+                </div>
+            </form>
+        @endif
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped bg-white align-middle">
+        <thead>
+            <tr>
+                <th>Datum</th>
+                <th>Sati</th>
+                <th>Tim</th>
+                <th>Opis</th>
+                <th>Naučeno</th>
+            </tr>
+        </thead>
+        <tbody>
+            @forelse($logs as $log)
+                <tr>
+                    <td class="text-nowrap">{{ $log->log_date->format('d.m.Y.') }}</td>
+                    <td>{{ $log->hours }}</td>
+                    <td>{{ $log->team?->name }}</td>
+                    <td>{{ $log->summary }}</td>
+                    <td>{{ $log->learned }}</td>
+                </tr>
+            @empty
+                <tr><td colspan="5" class="text-center text-muted">Nema unosa.</td></tr>
+            @endforelse
+        </tbody>
+    </table>
+</div>
+
+{{ $logs->links('pagination::bootstrap-5') }}
+@endsection
