@@ -20,6 +20,10 @@ class GithubAuthenticator
         $user = User::query()->where('github_id', $githubId)->first();
 
         if ($user) {
+            if ($user->email !== null || $attributes['email'] === null) {
+                unset($attributes['email']);
+            }
+
             $user->update($attributes);
 
             return $user;

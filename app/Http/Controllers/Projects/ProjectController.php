@@ -25,22 +25,35 @@ class ProjectController extends Controller
         ]);
     }
 
+    public function show(Request $request, Project $project): View
+    {
+        $project->load(['mentor', 'team.members']);
+        $team = $request->user()->isStudent() ? $request->user()->currentTeam() : null;
+
+        return view('projects.show', ['project' => $project, 'team' => $team]);
+    }
+
     public function assign(Request $request, Project $project, ProjectAssignmentService $assignment): RedirectResponse
     {
-        $team = $request->user()->currentTeam();
-
-        if ($team === null) {
-            return back()->with('error', 'Niste član nijednog tima.');
-        }
-
         $this->authorize('assign', $project);
 
+        $team = $request->user()->currentTeam();
+
         try {
-            $assignment->assign($request->user(), $team, $project);
-        } catch (ProjectAssignmentException $exception) {
-            return back()->with('error', $exception->getMessage());
+            if ($team !== null) {
+                $assignment->assign($request->user(), $team, $project);
+            } else {
+                $data = $request->validate(
+                    ['team_name' => ['required', 'string', 'max:100']],
+                    ['team_name.required' => 'Unesite naziv tima.']
+                );
+
+                $assignment->claim($request->user(), $project, $data['team_name']);
+            }
+        } catch (ProjectAssignmentException|TeamMembershipException $exception) {
+            return back()->with('error', $exception->getMessage())->withInput();
         }
 
-        return back()->with('success', 'Projekat je rezervisan za vaš tim.');
+        return redirect()->route('teams.show')->with('success', 'Projekat je rezervisan. Dodajte članove tima.');
     }
 }

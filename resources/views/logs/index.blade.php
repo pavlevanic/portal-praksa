@@ -37,7 +37,7 @@
     <div class="card-body">
         @if(!$team)
             <p class="text-muted mb-3">Za unos u dnevnik potrebno je da budete član tima.</p>
-            <a href="{{ route('teams.show') }}" class="btn btn-sm btn-primary">Formiraj tim</a>
+            <a href="{{ route('projects.index') }}" class="btn btn-sm btn-primary">Izaberi projekat</a>
         @else
             <form method="POST" action="{{ route('logs.store') }}" class="row g-3">
                 @csrf

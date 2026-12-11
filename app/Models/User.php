@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'github_id', 'github_username', 'avatar_url', 'role'])]
+#[Fillable(['name', 'email', 'github_id', 'github_username', 'avatar_url', 'role', 'name_cyrillic', 'index_number', 'profile_completed_at'])]
 class User extends Authenticatable
 {
     public const ROLE_STUDENT = 'student';
@@ -33,6 +33,23 @@ class User extends Authenticatable
     public function roleLabel(): string
     {
         return $this->isMentor() ? 'Mentor' : 'Student';
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'profile_completed_at' => 'datetime',
+        ];
+    }
+
+    public function hasCompletedProfile(): bool
+    {
+        return $this->profile_completed_at !== null;
+    }
+
+    public function displayName(): string
+    {
+        return $this->name_cyrillic ?: $this->name;
     }
 
     public function mentoredProjects(): HasMany
