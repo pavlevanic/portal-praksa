@@ -24,6 +24,6 @@ class ProjectPolicy
 
     public function assign(User $user, Project $project): bool
     {
-        return $user->isStudent() && $user->currentTeam() !== null;
+        return $user->isStudent();
     }
 }

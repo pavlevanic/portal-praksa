@@ -10,9 +10,31 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
-#[Fillable(['mentor_id', 'title', 'description', 'status'])]
+#[Fillable(['mentor_id', 'title', 'description', 'max_team_size', 'difficulty', 'stack', 'mvp', 'bonus', 'extra', 'status'])]
 class Project extends Model
 {
+    public const DIFFICULTIES = ['Lako', 'Srednje', 'Srednje–Teško', 'Teško'];
+
+    protected function casts(): array
+    {
+        return ['extra' => 'array'];
+    }
+
+    public function mvpItems(): array
+    {
+        return $this->lines($this->mvp);
+    }
+
+    public function bonusItems(): array
+    {
+        return $this->lines($this->bonus);
+    }
+
+    private function lines(?string $text): array
+    {
+        return array_values(array_filter(array_map('trim', preg_split('/\R/', (string) $text))));
+    }
+
     public const STATUS_AVAILABLE = 'available';
 
     public const STATUS_TAKEN = 'taken';

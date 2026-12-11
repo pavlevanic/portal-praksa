@@ -31,7 +31,7 @@
                     <a href="{{ route('teams.show') }}" class="btn btn-sm btn-primary">Detalji tima</a>
                 @else
                     <p class="text-muted">Niste član nijednog tima.</p>
-                    <a href="{{ route('teams.show') }}" class="btn btn-sm btn-primary">Formiraj tim</a>
+                    <a href="{{ route('projects.index') }}" class="btn btn-sm btn-primary">Izaberi projekat</a>
                 @endif
             </div>
         </div>

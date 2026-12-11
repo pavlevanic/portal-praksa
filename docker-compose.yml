@@ -38,7 +38,19 @@ services:
       timeout: 5s
       retries: 20
 
-    # gotenberg:
+  phpmyadmin:
+    image: phpmyadmin
+    container_name: portal-phpmyadmin
+    ports:
+      - "127.0.0.1:8080:80"
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  # gotenberg:
   #   image: gotenberg/gotenberg:8
   #   container_name: portal-gotenberg
 

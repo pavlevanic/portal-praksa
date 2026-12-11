@@ -17,3 +17,4 @@ require __DIR__.'/teams.php';
 require __DIR__.'/logs.php';
 require __DIR__.'/mentor.php';
 require __DIR__.'/pdf.php';
+require __DIR__.'/profile.php';
