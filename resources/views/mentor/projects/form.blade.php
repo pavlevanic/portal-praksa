@@ -3,7 +3,7 @@
     $hasTeam = $project->exists && $project->team;
 @endphp
 
-<form method="POST" action="{{ $action }}" class="card card-body shadow-sm">
+<form method="POST" action="{{ $action }}" class="card card-body app-card">
     @csrf
     @if($project->exists) @method('PUT') @endif
 
@@ -61,11 +61,11 @@
                 <div class="row g-2 extra-row">
                     <div class="col-md-4"><input type="text" name="extra[{{ $i }}][label]" value="{{ $row['label'] ?? '' }}" placeholder="Naziv" class="form-control"></div>
                     <div class="col-md-7"><input type="text" name="extra[{{ $i }}][value]" value="{{ $row['value'] ?? '' }}" placeholder="Vrednost" class="form-control"></div>
-                    <div class="col-md-1 d-grid"><button type="button" class="btn btn-outline-danger remove-extra">&times;</button></div>
+                    <div class="col-md-1 d-grid"><button type="button" class="btn app-btn btn-outline-danger remove-extra">&times;</button></div>
                 </div>
             @endforeach
         </div>
-        <button type="button" id="add-extra" class="btn btn-sm btn-outline-secondary">Dodaj stavku</button>
+        <button type="button" id="add-extra" class="btn btn-sm app-btn btn-outline-secondary">Dodaj stavku</button>
         @error('extra')<div class="text-danger small mt-1">{{ $message }}</div>@enderror
     </div>
 
@@ -84,9 +84,9 @@
         </div>
     @endif
 
-    <div class="d-flex gap-2">
-        <button class="btn btn-primary">Sačuvaj</button>
-        <a href="{{ $project->exists ? route('projects.show', $project) : route('projects.index') }}" class="btn btn-outline-secondary">Otkaži</a>
+    <div class="d-flex flex-wrap gap-2">
+        <button class="btn app-btn btn-primary">Sačuvaj</button>
+        <a href="{{ $project->exists ? route('projects.show', $project) : route('projects.index') }}" class="btn app-btn btn-outline-secondary">Otkaži</a>
     </div>
 </form>
 
@@ -101,7 +101,7 @@
             `<div class="row g-2 extra-row">
                 <div class="col-md-4"><input type="text" name="extra[${i}][label]" placeholder="Naziv" class="form-control"></div>
                 <div class="col-md-7"><input type="text" name="extra[${i}][value]" placeholder="Vrednost" class="form-control"></div>
-                <div class="col-md-1 d-grid"><button type="button" class="btn btn-outline-danger remove-extra">&times;</button></div>
+                <div class="col-md-1 d-grid"><button type="button" class="btn app-btn btn-outline-danger remove-extra">&times;</button></div>
             </div>`);
     });
 

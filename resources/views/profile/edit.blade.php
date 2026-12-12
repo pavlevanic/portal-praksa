@@ -5,12 +5,12 @@
 @section('content')
 <div class="row justify-content-center">
     <div class="col-md-7 col-lg-6">
-        <h1 class="h3 mb-2">{{ $user->hasCompletedProfile() ? 'Profil' : 'Dovršite profil' }}</h1>
+        <h1 class="h3 mb-2 app-page-title">{{ $user->hasCompletedProfile() ? 'Profil' : 'Dovršite profil' }}</h1>
         @unless($user->hasCompletedProfile())
             <p class="text-muted mb-4">Pre nastavka unesite podatke koji se koriste u dnevniku stručne prakse.</p>
         @endunless
 
-        <form method="POST" action="{{ route('profile.update') }}" class="card card-body shadow-sm">
+        <form method="POST" action="{{ route('profile.update') }}" class="card card-body app-card">
             @csrf
             @method('PUT')
 
@@ -45,10 +45,10 @@
                 </div>
             @endif
 
-            <div class="d-flex gap-2">
-                <button class="btn btn-primary">Sačuvaj</button>
+            <div class="d-flex flex-wrap gap-2">
+                <button class="btn app-btn btn-primary">Sačuvaj</button>
                 @if($user->hasCompletedProfile())
-                    <a href="{{ route('home') }}" class="btn btn-outline-secondary">Otkaži</a>
+                    <a href="{{ route('home') }}" class="btn app-btn btn-outline-secondary">Otkaži</a>
                 @endif
             </div>
         </form>

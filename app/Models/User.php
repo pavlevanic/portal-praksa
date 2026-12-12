@@ -81,4 +81,15 @@ class User extends Authenticatable
     {
         return $this->hasMany(InternshipLog::class);
     }
+
+    public function meetingAttendances(): HasMany
+    {
+        return $this->hasMany(MeetingAttendance::class);
+    }
+
+    public function attendedMeetings(): BelongsToMany
+    {
+        return $this->belongsToMany(Meeting::class, 'meeting_attendances')
+            ->withPivot('method', 'checked_at');
+    }
 }

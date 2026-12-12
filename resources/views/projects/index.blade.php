@@ -3,19 +3,19 @@
 @section('title', 'Projekti')
 
 @section('content')
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <h1 class="h3 mb-0">Projekti</h1>
+<div class="app-page-head">
+    <h1 class="h3 app-page-title">Projekti</h1>
     @if(auth()->user()->isMentor())
-        <a href="{{ route('mentor.projects.create') }}" class="btn btn-primary">Novi projekat</a>
+        <a href="{{ route('mentor.projects.create') }}" class="btn app-btn btn-primary">Novi projekat</a>
     @endif
 </div>
 
 <div class="row g-3">
     @forelse($projects as $project)
         <div class="col-md-6 col-lg-4">
-            <div class="card h-100 shadow-sm">
+            <div class="card app-card h-100">
                 <div class="card-body d-flex flex-column">
-                    <div class="d-flex justify-content-between align-items-start">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
                         <h5 class="card-title">{{ $project->title }}</h5>
                         <span class="badge {{ $project->statusBadgeClass() }}">{{ $project->statusLabel() }}</span>
                     </div>
@@ -33,13 +33,13 @@
                             <p class="small mb-2">Tim: {{ $project->team->name }}</p>
                         @endif
                         <div class="d-flex flex-wrap gap-2">
-                            <a href="{{ route('projects.show', $project) }}" class="btn btn-sm btn-outline-secondary">Detalji</a>
+                            <a href="{{ route('projects.show', $project) }}" class="btn btn-sm app-btn btn-outline-secondary">Detalji</a>
                             @if(auth()->id() === $project->mentor_id)
-                                <a href="{{ route('mentor.projects.edit', $project) }}" class="btn btn-sm btn-outline-primary">Izmeni</a>
+                                <a href="{{ route('mentor.projects.edit', $project) }}" class="btn btn-sm app-btn btn-outline-primary">Izmeni</a>
                                 @elseif(auth()->user()->isStudent() && $project->isAvailable() && !$project->team && $team && !$team->hasProject())
                                 <form method="POST" action="{{ route('projects.assign', $project) }}">
                                     @csrf
-                                    <button class="btn btn-sm btn-primary">Izaberi projekat</button>
+                                    <button class="btn btn-sm app-btn btn-primary">Izaberi projekat</button>
                                 </form>
                             @endif
                         </div>
@@ -51,7 +51,7 @@
             </div>
         </div>
     @empty
-        <div class="col-12"><div class="alert alert-info">Nema dostupnih projekata.</div></div>
+        <div class="col-12"><div class="alert alert-info app-alert">Nema dostupnih projekata.</div></div>
     @endforelse
 </div>
 @endsection
