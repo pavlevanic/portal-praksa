@@ -14,9 +14,17 @@ class GotenbergInternshipLogPdfGenerator implements InternshipLogPdfGenerator
         $html = InternshipLogReport::for($student)->html();
         $url = rtrim((string) config('portal.pdf.gotenberg_url'), '/').'/forms/chromium/convert/html';
 
-        $response = Http::timeout(30)
+        $response = Http::connectTimeout(3)->timeout(30)
             ->attach('files', $html, 'index.html')
-            ->post($url);
+            ->post($url, [
+                'preferCssPageSize' => 'true',
+                'paperWidth' => '8.5',
+                'paperHeight' => '11',
+                'marginTop' => '0',
+                'marginBottom' => '0',
+                'marginLeft' => '0',
+                'marginRight' => '0',
+            ]);
 
         if ($response->failed()) {
             throw new PdfGenerationException('Generisanje PDF izveštaja nije uspelo.');

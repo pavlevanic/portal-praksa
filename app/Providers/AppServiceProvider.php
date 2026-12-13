@@ -10,6 +10,7 @@ use App\Services\Pdf\HtmlInternshipLogPdfGenerator;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
+use App\Services\Pdf\FallbackInternshipLogPdfGenerator;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -17,6 +18,7 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->app->bind(InternshipLogPdfGenerator::class, function ($app) {
             return match (config('portal.pdf.driver')) {
+                'auto' => $app->make(FallbackInternshipLogPdfGenerator::class),
                 'gotenberg' => $app->make(GotenbergInternshipLogPdfGenerator::class),
                 'dompdf' => $app->make(DomPdfInternshipLogPdfGenerator::class),
                 default => $app->make(HtmlInternshipLogPdfGenerator::class),

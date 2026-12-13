@@ -29,13 +29,14 @@ class InternshipLogReport
         return new self($student, $logs, $team, $team?->project);
     }
 
-    public function html(): string
+    public function html(?string $engine = null): string
     {
         return view('pdf.internship-log', [
             'student' => $this->student,
             'logs' => $this->logs,
             'team' => $this->team,
             'project' => $this->project,
+            'engine' => $engine,
         ])->render();
     }
 }

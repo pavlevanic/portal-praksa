@@ -29,13 +29,15 @@
                 </div>
                 <div class="col-12">
                     <label for="summary" class="form-label">Opis aktivnosti</label>
-                    <textarea id="summary" name="summary" rows="3" class="form-control @error('summary') is-invalid @enderror" required>{{ old('summary') }}</textarea>
+                    <textarea id="summary" name="summary" rows="4" class="form-control @error('summary') is-invalid @enderror" required>{{ old('summary') }}</textarea>
                     @error('summary')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                    @include('logs._cyrillic-tools', ['target' => 'summary'])
                 </div>
                 <div class="col-12">
-                    <label for="learned" class="form-label">Šta je naučeno</label>
-                    <textarea id="learned" name="learned" rows="3" class="form-control @error('learned') is-invalid @enderror" required>{{ old('learned') }}</textarea>
+                    <label for="learned" class="form-label">Šta je naučeno (opciono)</label>
+                    <textarea id="learned" name="learned" rows="3" class="form-control @error('learned') is-invalid @enderror">{{ old('learned') }}</textarea>
                     @error('learned')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                    @include('logs._cyrillic-tools', ['target' => 'learned'])
                 </div>
                 <div class="col-12">
                     <button class="btn app-btn btn-primary">Sačuvaj unos</button>
@@ -56,6 +58,7 @@
                     <th>Tim</th>
                     <th>Opis</th>
                     <th>Naučeno</th>
+                    <th></th>
                 </tr>
             </thead>
             <tbody>
@@ -66,9 +69,10 @@
                         <td class="text-nowrap">{{ $log->team?->name ?? '—' }}</td>
                         <td>{{ $log->summary }}</td>
                         <td>{{ $log->learned }}</td>
+                        <td class="text-end text-nowrap"><a href="{{ route('logs.edit', $log) }}" class="btn btn-sm app-btn btn-outline-secondary">Izmeni</a></td>
                     </tr>
                 @empty
-                    <tr><td colspan="5" class="text-center text-muted py-4">Nema unosa.</td></tr>
+                    <tr><td colspan="6" class="text-center text-muted py-4">Nema unosa.</td></tr>
                 @endforelse
             </tbody>
         </table>
@@ -76,4 +80,5 @@
 </div>
 
 {{ $logs->links('pagination::bootstrap-5') }}
+@include('logs._cyrillic-script')
 @endsection
