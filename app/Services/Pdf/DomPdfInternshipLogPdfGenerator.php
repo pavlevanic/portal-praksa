@@ -16,7 +16,7 @@ class DomPdfInternshipLogPdfGenerator implements InternshipLogPdfGenerator
             );
         }
 
-        $html = InternshipLogReport::for($student)->html();
+        $html = InternshipLogReport::for($student)->html('dompdf');
 
         return \Barryvdh\DomPDF\Facade\Pdf::loadHTML($html)->output();
     }

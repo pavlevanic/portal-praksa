@@ -17,7 +17,7 @@ class StoreInternshipLogRequest extends FormRequest
             'log_date' => ['required', 'date', 'before_or_equal:today'],
             'hours' => ['required', 'numeric', 'min:0.5', 'max:12'],
             'summary' => ['required', 'string', 'max:5000'],
-            'learned' => ['required', 'string', 'max:5000'],
+            'learned' => ['nullable', 'string', 'max:5000'],
         ];
     }
 
@@ -30,7 +30,6 @@ class StoreInternshipLogRequest extends FormRequest
             'hours.min' => 'Minimalan unos je 0.5 sati.',
             'hours.max' => 'Maksimalan unos je 12 sati.',
             'summary.required' => 'Opišite šta ste radili.',
-            'learned.required' => 'Unesite šta ste naučili.',
         ];
     }
 }

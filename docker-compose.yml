@@ -50,9 +50,9 @@ services:
       mysql:
         condition: service_healthy
 
-  # gotenberg:
-  #   image: gotenberg/gotenberg:8
-  #   container_name: portal-gotenberg
+  gotenberg:
+    image: gotenberg/gotenberg:8000
+    container_name: portal-gotenberg
 
 volumes:
   mysql_data:
