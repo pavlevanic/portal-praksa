@@ -68,7 +68,7 @@ class Project extends Model
     {
         return match ($this->status) {
             self::STATUS_AVAILABLE => 'text-bg-success',
-            self::STATUS_TAKEN => 'text-bg-secondary',
+            self::STATUS_TAKEN => 'text-bg-danger',
             self::STATUS_ARCHIVED => 'text-bg-dark',
             default => 'text-bg-light',
         };

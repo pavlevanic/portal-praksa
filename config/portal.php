@@ -15,6 +15,7 @@ return [
         'supervisor' => env('PRACTICE_SUPERVISOR', 'Владимир Вучковић'),
         'mentor' => env('PRACTICE_MENTOR', 'др Марко Смилић, доцент'),
         'center_short' => env('PRACTICE_CENTER_SHORT', 'W3 Lab'),
+        'required_days' => env('PRACTICE_REQUIRED_DAYS', 15),
     ],
 
 ];
