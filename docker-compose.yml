@@ -51,7 +51,7 @@ services:
         condition: service_healthy
 
   gotenberg:
-    image: gotenberg/gotenberg:8000
+    image: gotenberg/gotenberg:8
     container_name: portal-gotenberg
 
 volumes:

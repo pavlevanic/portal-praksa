@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['title', 'starts_at', 'ends_at', 'created_by', 'checkin_token', 'checkin_opens_at', 'checkin_expires_at'])]
+#[Fillable(['title', 'starts_at', 'ends_at', 'created_by', 'checkin_token', 'checkin_opens_at', 'checkin_expires_at','checkin_code'])]
 class Meeting extends Model
 {
     protected function casts(): array
@@ -50,5 +50,17 @@ class Meeting extends Model
     {
         return $this->belongsToMany(User::class, 'meeting_attendances')
             ->withPivot('method', 'checked_at');
+    }
+
+    public function isCheckinArmed(): bool
+    {
+        return $this->checkin_token !== null
+            && $this->checkin_expires_at !== null
+            && now()->lessThanOrEqualTo($this->checkin_expires_at);
+    }
+
+    public function isCheckinOpen(): bool
+    {
+        return $this->isCheckinArmed() && now()->greaterThanOrEqualTo($this->starts_at);
     }
 }

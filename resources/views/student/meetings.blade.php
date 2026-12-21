@@ -3,6 +3,7 @@
 @section('title', 'Prisustvo')
 
 @section('content')
+@include('student._checkin')
 <div class="card app-card mb-4">
     <div class="card-body">
         <p class="h4 app-page-title mb-0">Prisutni ste na {{ $presentCount }} od {{ $totalCount }} termina</p>
