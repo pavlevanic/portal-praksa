@@ -41,6 +41,6 @@ class GitHubAuthController extends Controller
         Auth::login($user);
         request()->session()->regenerate();
 
-        return redirect()->route($user->isMentor() ? 'mentor.dashboard' : 'student.dashboard');
+        return redirect()->intended(route($user->isMentor() ? 'mentor.dashboard' : 'student.dashboard'));
     }
 }

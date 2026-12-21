@@ -9,6 +9,8 @@
     <p class="text-muted mb-0">{{ $meeting->starts_at->format('d.m.Y. H:i') }} – {{ $meeting->ends_at->format('d.m.Y. H:i') }}</p>
 </div>
 
+@include('mentor.meetings._checkin')
+
 <form method="POST" action="{{ route('mentor.meetings.attendance.update', $meeting) }}" id="attendance-form">
     @csrf
     @method('PUT')
