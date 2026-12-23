@@ -10,6 +10,8 @@ class GithubAuthenticator
     public function authenticate(GithubUser $githubUser): User
     {
         $githubId = (string) $githubUser->getId();
+        $isMentor = in_array($githubId, config('portal.mentor_github_ids', []), true);
+
         $attributes = [
             'name' => $githubUser->getName() ?: $githubUser->getNickname() ?: 'GitHub korisnik',
             'email' => $githubUser->getEmail(),
@@ -24,6 +26,10 @@ class GithubAuthenticator
                 unset($attributes['email']);
             }
 
+            if ($isMentor) {
+                $attributes['role'] = User::ROLE_MENTOR;
+            }
+
             $user->update($attributes);
 
             return $user;
@@ -31,7 +37,7 @@ class GithubAuthenticator
 
         return User::query()->create($attributes + [
             'github_id' => $githubId,
-            'role' => User::ROLE_STUDENT,
+            'role' => $isMentor ? User::ROLE_MENTOR : User::ROLE_STUDENT,
         ]);
     }
 }

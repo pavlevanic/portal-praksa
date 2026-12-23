@@ -4,13 +4,31 @@
 
 @section('content')
 <div class="row justify-content-center">
-    <div class="col-md-7 col-lg-6">
-        <h1 class="h3 mb-2 app-page-title">{{ $user->hasCompletedProfile() ? 'Profil' : 'Dovršite profil' }}</h1>
+    <div class="col-md-8 col-lg-6">
+        <div class="app-page-head">
+            <h1 class="h3 app-page-title">{{ $user->hasCompletedProfile() ? 'Profil' : 'Dovršite profil' }}</h1>
+        </div>
         @unless($user->hasCompletedProfile())
             <p class="text-muted mb-4">Pre nastavka unesite podatke koji se koriste u dnevniku stručne prakse.</p>
         @endunless
 
-        <form method="POST" action="{{ route('profile.update') }}" class="card card-body app-card">
+        <div class="card app-card mb-3">
+            <div class="card-body d-flex align-items-center gap-3">
+                @if($user->avatar_url)
+                    <img src="{{ $user->avatar_url }}" alt="" width="56" height="56" class="rounded-circle">
+                @endif
+                <div>
+                    <div class="fw-semibold">{{ $user->name }}</div>
+                    <div class="small text-muted">
+                        <a href="https://github.com/{{ $user->github_username }}" target="_blank" rel="noopener">{{ $user->github_username }}</a>
+                        · {{ $user->roleLabel() }}
+                    </div>
+                    <div class="small text-muted">Ime, GitHub nalog i uloga se preuzimaju sa GitHub-a i ne menjaju se ovde.</div>
+                </div>
+            </div>
+        </div>
+
+        <form method="POST" action="{{ route('profile.update') }}" class="card app-card card-body">
             @csrf
             @method('PUT')
 
@@ -31,24 +49,17 @@
                 </div>
             @endif
 
-            @if($user->email === null)
-                <div class="mb-3">
-                    <label for="email" class="form-label">E-adresa</label>
-                    <input type="email" id="email" name="email" value="{{ old('email') }}" class="form-control @error('email') is-invalid @enderror" required>
-                    @error('email')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                    <div class="form-text">GitHub nalog nije otkrio e-adresu, pa je unesite ručno.</div>
-                </div>
-            @else
-                <div class="mb-3">
-                    <label class="form-label">E-adresa</label>
-                    <input type="email" class="form-control" value="{{ $user->email }}" disabled>
-                </div>
-            @endif
+            <div class="mb-3">
+                <label for="email" class="form-label">E-adresa</label>
+                <input type="email" id="email" name="email" value="{{ old('email', $user->email) }}" class="form-control @error('email') is-invalid @enderror" required>
+                @error('email')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                <div class="form-text">Vidi je mentor, a koristiće se i za obaveštenja.</div>
+            </div>
 
-            <div class="d-flex flex-wrap gap-2">
+            <div class="d-flex gap-2">
                 <button class="btn app-btn btn-primary">Sačuvaj</button>
                 @if($user->hasCompletedProfile())
-                    <a href="{{ route('home') }}" class="btn app-btn btn-outline-secondary">Otkaži</a>
+                    <a href="{{ route('home') }}" class="btn app-btn btn-outline-secondary">Nazad</a>
                 @endif
             </div>
         </form>

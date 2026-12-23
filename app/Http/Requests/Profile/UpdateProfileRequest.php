@@ -16,7 +16,7 @@ class UpdateProfileRequest extends FormRequest
     {
         $user = $this->user();
 
-        $rules = [
+        return [
             'name_cyrillic' => [
                 'required',
                 'string',
@@ -33,18 +33,13 @@ class UpdateProfileRequest extends FormRequest
                     Rule::unique('users', 'index_number')->ignore($user->id),
                 ]
                 : ['prohibited'],
-        ];
-
-        if ($user->email === null) {
-            $rules['email'] = [
+            'email' => [
                 'required',
                 'email:rfc',
                 'max:255',
                 Rule::unique('users', 'email')->ignore($user->id),
-            ];
-        }
-
-        return $rules;
+            ],
+        ];
     }
 
     public function messages(): array

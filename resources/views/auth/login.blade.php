@@ -30,20 +30,21 @@
                 <p class="text-muted">Prijavite se putem GitHub naloga.</p>
                 <a href="{{ route('auth.github.redirect') }}" class="btn btn-dark w-100">Prijavi se preko GitHub-a</a>
 
-                @if(app()->environment('local') && !empty($devUsers) && count($devUsers))
-                    <hr>
-                    <p class="small text-muted mb-2">Razvojna prijava</p>
-                    <div class="d-grid gap-2">
-                        @foreach($devUsers as $devUser)
-                            <form method="POST" action="{{ route('auth.dev.login', $devUser) }}">
-                                @csrf
-                                <button class="btn w-100 {{ $devUser->isMentor() ? 'btn-outline-secondary' : 'btn-outline-primary' }}">
-                                    {{ $devUser->roleLabel() }}: {{ $devUser->name }}
-                                </button>
-                            </form>
-                        @endforeach
-                    </div>
-                @endif
+                @php
+    $devMentors = collect($devUsers ?? [])->filter(fn ($user) => $user->isMentor());
+@endphp
+@if(app()->environment('local') && $devMentors->isNotEmpty())
+    <hr>
+    <p class="small text-muted mb-2">Razvojna prijava</p>
+    <div class="d-grid gap-2">
+        @foreach($devMentors as $devUser)
+            <form method="POST" action="{{ route('auth.dev.login', $devUser) }}">
+                @csrf
+                <button class="btn w-100 btn-outline-secondary">Mentor: {{ $devUser->displayName() }}</button>
+            </form>
+        @endforeach
+    </div>
+@endif
             </div>
         </div>
     </div>
