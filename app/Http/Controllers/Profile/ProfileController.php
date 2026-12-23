@@ -28,13 +28,18 @@ class ProfileController extends Controller
     public function update(UpdateProfileRequest $request): RedirectResponse
     {
         $user = $request->user();
+        $firstTime = ! $user->hasCompletedProfile();
 
         $user->update($request->validated() + [
             'profile_completed_at' => $user->profile_completed_at ?? now(),
         ]);
 
-        return redirect()
-            ->route($user->isMentor() ? 'mentor.dashboard' : 'student.dashboard')
-            ->with('success', 'Profil je sačuvan.');
+        if ($firstTime) {
+            return redirect()
+                ->route($user->isMentor() ? 'mentor.dashboard' : 'student.dashboard')
+                ->with('success', 'Profil je sačuvan.');
+        }
+
+        return redirect()->route('profile.edit')->with('success', 'Profil je sačuvan.');
     }
 }

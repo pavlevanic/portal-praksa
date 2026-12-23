@@ -87,6 +87,9 @@
         .pagination .page-link{color:#26215c;border-color:#ecebf5;border-radius:10px}
         .pagination .page-item.active .page-link{background:#26215c;border-color:#26215c;color:#fff}
         .pagination .page-link:hover{background:#f4f3fb;color:#26215c;border-color:#dcdaf0}
+        .app-nav a.navbar-text{text-decoration:none;transition:color .15s}
+        .app-nav a.navbar-text:hover,.app-nav a.navbar-text:focus{color:#fff}
+        .app-nav a.navbar-text:focus-visible{outline:3px solid #ffd23f;outline-offset:2px;border-radius:6px}
     </style>
 </head>
 <body class="bg-light">
@@ -113,7 +116,7 @@
                         <li class="nav-item"><a class="nav-link" href="{{ route('student.meetings.index') }}">Prisustvo</a></li>
                     @endif
                 </ul>
-                <span class="navbar-text me-3">{{ auth()->user()->name }} <span class="badge text-bg-secondary">{{ auth()->user()->roleLabel() }}</span></span>
+                <a href="{{ route('profile.edit') }}" class="navbar-text me-3" title="Moj profil">{{ auth()->user()->displayName() }} <span class="badge text-bg-secondary">{{ auth()->user()->roleLabel() }}</span></a>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button class="btn btn-outline-light btn-sm">Odjava</button>
